@@ -16,8 +16,9 @@
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
       --muted: #aaa9b5;
-      --glass: rgba(255, 255, 255, .055);
-      --glass-border: rgba(255, 255, 255, .13);
+      --surface: #191b22;
+      --surface-hover: #22252e;
+      --border: rgba(255, 255, 255, .1);
     }
     * { box-sizing: border-box; }
     body {
@@ -28,33 +29,15 @@
       place-items: center;
       overflow-x: hidden;
       padding: 48px 20px;
-      background:
-        radial-gradient(ellipse at 50% 5%, rgba(116, 87, 255, .2), transparent 40%),
-        radial-gradient(ellipse at 7% 78%, rgba(30, 173, 189, .12), transparent 34%),
-        radial-gradient(ellipse at 94% 80%, rgba(220, 91, 157, .1), transparent 32%),
-        #101114;
+      background: linear-gradient(160deg, #171821 0%, #101114 52%, #11181b 100%);
     }
-    body::before, body::after {
-      position: fixed;
-      z-index: -1;
-      width: 230px;
-      height: 230px;
-      border-radius: 50%;
-      content: "";
-      filter: blur(80px);
-      pointer-events: none;
-    }
-    body::before { top: 12%; left: -100px; background: rgba(95, 74, 236, .22); }
-    body::after { right: -100px; bottom: 8%; background: rgba(37, 163, 177, .16); }
     main {
       width: min(100%, 520px);
       padding: 32px;
-      border: 1px solid var(--glass-border);
+      border: 1px solid #2b2d36;
       border-radius: 30px;
-      background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
-      box-shadow: 0 28px 90px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.11);
-      -webkit-backdrop-filter: blur(26px) saturate(145%);
-      backdrop-filter: blur(26px) saturate(145%);
+      background: #17191f;
+      box-shadow: 0 18px 50px rgba(0,0,0,.32);
     }
     .intro { text-align: center; margin-bottom: 28px; }
     .avatar {
@@ -67,56 +50,50 @@
       border-radius: 50%;
       object-fit: cover;
       object-position: center 55%;
-      box-shadow: 0 12px 38px rgba(89,69,210,.32), 0 0 0 5px rgba(255,255,255,.07);
+      box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 0 5px rgba(255,255,255,.05);
     }
     h1 { margin: 0; font-size: clamp(30px, 8vw, 40px); letter-spacing: -1.8px; }
     .intro p { margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
     .links { display: grid; gap: 12px; }
     .link-card {
-      position: relative;
       display: flex;
       align-items: center;
       gap: 15px;
       min-height: 78px;
       padding: 14px 17px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 19px;
-      background: var(--glass);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
       color: inherit;
       text-decoration: none;
-      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
     }
     a.link-card:hover, a.link-card:focus-visible {
       transform: translateY(-2px);
-      border-color: rgba(185,171,255,.56);
-      background: rgba(255,255,255,.095);
-      box-shadow: 0 9px 28px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.12);
+      border-color: #55596b;
+      background: var(--surface-hover);
     }
-    a.link-card:focus-visible { outline: 2px solid #b5a6ff; outline-offset: 3px; }
+    a.link-card:focus-visible { outline: 2px solid #a391ff; outline-offset: 3px; }
     .icon {
       flex: 0 0 44px;
       width: 44px;
       height: 44px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.08);
       border-radius: 14px;
-      background: rgba(255,255,255,.08);
-      font-size: 13px;
-      font-weight: 750;
-      letter-spacing: -.3px;
+      background: #252831;
     }
+    .icon svg { display: block; width: 23px; height: 23px; }
     .instagram .icon { color: #ffacd1; }
-    .github .icon { color: #eee; }
+    .github .icon { color: #f0f0f0; }
     .telegram .icon { color: #82caff; }
     .roblox .icon { color: #ff9292; }
-    .reddit .icon { color: #ff9c6e; }
+    .reddit .icon { color: #ff825b; }
     .details { min-width: 0; flex: 1; }
     .platform { display: block; font-size: 15px; font-weight: 650; }
     .handle { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-    .arrow { color: #c1bdce; font-size: 20px; transition: transform .2s ease; }
+    .arrow { color: #c1bdce; font-size: 20px; transition: transform .18s ease; }
     a.link-card:hover .arrow { transform: translate(2px, -2px); }
     footer { margin-top: 24px; color: #93919e; text-align: center; font-size: 12px; }
     @media (max-width: 480px) {
@@ -138,27 +115,27 @@
 
     <nav class="links" aria-label="Social profiles">
       <a class="link-card instagram" href="https://www.instagram.com/kshbharadwaj/" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true">IG</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8"/><circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/></svg></span>
         <span class="details"><span class="platform">Instagram</span><span class="handle">@kshbharadwaj</span></span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="link-card github" href="https://github.com/kshbharadwaj" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true">GH</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.03 1.19-2.75 0 0-.48-1.75.12-3.49 0 0 .98-.31 3.2 1.17a11.1 11.1 0 0 1 5.83 0c2.22-1.48 3.19-1.17 3.19-1.17.64 1.83.24 3.16.12 3.49.75.83 1.2 1.9 1.2 3.15 0 4.43-2.7 5.4-5.28 5.68.42.36.77 1.06.77 2.14v3.18c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>
         <span class="details"><span class="platform">GitHub</span><span class="handle">@kshbharadwaj</span></span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="link-card telegram" href="https://t.me/kshbharadwaj" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true">TG</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22.4 2.6 1.9 10.5c-1.4.56-1.39 1.35-.25 1.7l5.26 1.64 2.02 6.18c.25.68.13.95.84.95.55 0 .79-.25 1.1-.55l2.54-2.47 5.28 3.9c.97.54 1.67.26 1.92-.9L24 4.45c.36-1.44-.53-2.1-1.6-1.85ZM8 13.45l11.18-7.05c.56-.34 1.08-.16.66.22l-9.2 8.3-.36 3.86L8 13.45Z"/></svg></span>
         <span class="details"><span class="platform">Telegram</span><span class="handle">@kshbharadwaj</span></span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="link-card roblox" href="https://www.roblox.com/users/8155307316/profile" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true">RB</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4.6 0 0 19.4 19.4 24 24 4.6 4.6 0Zm6.2 8.1 5.1 1.2-1.2 5.1-5.1-1.2 1.2-5.1Z"/></svg></span>
         <span class="details"><span class="platform">Roblox</span><span class="handle">View my profile</span></span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="link-card reddit" href="https://www.reddit.com/u/kshbharadwaj/s/aohwVQ4NrV" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true">r/</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 5.8a7 7 0 0 0-6.4 4.1 2.2 2.2 0 1 0-.8 4.1 7.2 7.2 0 0 0 14.4 0 2.2 2.2 0 1 0-.8-4.1A7 7 0 0 0 12 5.8Z"/><circle cx="9.2" cy="12.4" r=".9" fill="#17191f"/><circle cx="14.8" cy="12.4" r=".9" fill="#17191f"/><path d="M9 15.1c1.7 1.4 4.3 1.4 6 0" fill="none" stroke="#17191f" stroke-linecap="round" stroke-width="1.1"/><path d="m14.1 6.2 1-2.6 2.1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"/><circle cx="17.4" cy="4.2" r="1" fill="currentColor"/></svg></span>
         <span class="details"><span class="platform">Reddit</span><span class="handle">@kshbharadwaj</span></span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
