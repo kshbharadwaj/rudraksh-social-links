@@ -225,9 +225,18 @@
     }
 
     @supports (backdrop-filter: url("#liquid-refraction")) {
+      @media (hover: hover) and (pointer: fine) {
+        .glass-card {
+          -webkit-backdrop-filter: url("#liquid-refraction") blur(.35px) saturate(1.3);
+          backdrop-filter: url("#liquid-refraction") blur(.35px) saturate(1.3);
+        }
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
       .glass-card {
-        -webkit-backdrop-filter: url("#liquid-refraction") blur(.35px) saturate(1.3);
-        backdrop-filter: url("#liquid-refraction") blur(.35px) saturate(1.3);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
       }
     }
 
