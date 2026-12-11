@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Find Rudraksh around the internet — Instagram, GitHub, Roblox, and Reddit.">
+  <title>Rudraksh — around the internet</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101114;
+      color: #f5f4f2;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #9c9ca5;
+      --line: rgba(255, 255, 255, .09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(108, 91, 246, .18), transparent 48%),
+        #101114;
+    }
+    main { width: min(100%, 520px); }
+    .intro { text-align: center; margin-bottom: 32px; }
+    .avatar {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #947bff, #4b3baf 68%, #28233c);
+      box-shadow: 0 14px 40px rgba(89, 69, 210, .28);
+      font-size: 30px;
+      font-weight: 750;
+      letter-spacing: -2px;
+    }
+    h1 { margin: 0; font-size: clamp(30px, 8vw, 40px); letter-spacing: -1.8px; }
+    .intro p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+    .links { display: grid; gap: 12px; }
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-height: 78px;
+      padding: 14px 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.045);
+      color: inherit;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    a.link-card:hover, a.link-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(163, 145, 255, .65);
+      background: rgba(255,255,255,.075);
+    }
+    a.link-card:focus-visible { outline: 2px solid #a391ff; outline-offset: 3px; }
+    .icon {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      background: rgba(255,255,255,.07);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: -.3px;
+    }
+    .instagram .icon { color: #ff9fcb; }
+    .github .icon { color: #eee; }
+    .roblox .icon { color: #ff8e8e; }
+    .reddit .icon { color: #ff9c6e; }
+    .details { min-width: 0; flex: 1; }
+    .platform { display: block; font-size: 15px; font-weight: 650; }
+    .handle { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .arrow { color: #a7a5b1; font-size: 20px; }
+    .coming-soon { opacity: .7; }
+    .coming-soon .arrow { font-size: 11px; letter-spacing: .2px; }
+    footer { margin-top: 26px; color: #74747d; text-align: center; font-size: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div class="avatar" aria-hidden="true">R</div>
+      <h1>Hey, I'm Rudraksh.</h1>
+      <p>A little corner of the internet where you can find me.</p>
+    </header>
+
+    <nav class="links" aria-label="Social profiles">
+      <a class="link-card instagram" href="https://www.instagram.com/kshbharadwaj/" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">IG</span>
+        <span class="details"><span class="platform">Instagram</span><span class="handle">@kshbharadwaj</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card github" href="https://github.com/kshbharadwaj" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">GH</span>
+        <span class="details"><span class="platform">GitHub</span><span class="handle">@kshbharadwaj</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="link-card roblox coming-soon" aria-label="Roblox profile link not added yet">
+        <span class="icon" aria-hidden="true">RB</span>
+        <span class="details"><span class="platform">Roblox</span><span class="handle">Profile link coming soon</span></span>
+        <span class="arrow">COMING SOON</span>
+      </div>
+      <div class="link-card reddit coming-soon" aria-label="Reddit profile link not added yet">
+        <span class="icon" aria-hidden="true">r/</span>
+        <span class="details"><span class="platform">Reddit</span><span class="handle">Profile link coming soon</span></span>
+        <span class="arrow">COMING SOON</span>
+      </div>
+    </nav>
+
+    <footer>Thanks for stopping by ✦</footer>
+  </main>
+</body>
+</html>
