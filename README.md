@@ -6,6 +6,7 @@ A small, responsive personal links page for Rudraksh, styled with a liquid-glass
 
 - Instagram: [@kshbharadwaj](https://www.instagram.com/kshbharadwaj/)
 - GitHub: [@kshbharadwaj](https://github.com/kshbharadwaj)
+- Telegram: [@kshbharadwaj](https://t.me/kshbharadwaj)
 - Roblox: [View profile](https://www.roblox.com/users/8155307316/profile)
 - Reddit: [@kshbharadwaj](https://www.reddit.com/u/kshbharadwaj/s/aohwVQ4NrV)
 
