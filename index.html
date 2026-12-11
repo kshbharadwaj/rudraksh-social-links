@@ -92,6 +92,7 @@
     .glass-card {
       --pointer-x: 50%;
       --pointer-y: 50%;
+      --pointer-glow: rgba(229, 222, 255, .2);
       position: relative;
       isolation: isolate;
       display: flex;
@@ -130,7 +131,8 @@
 
     .glass-card::before {
       background:
-        radial-gradient(210px circle at var(--pointer-x) var(--pointer-y), rgba(229, 222, 255, .2), transparent 73%),
+        radial-gradient(210px circle at var(--pointer-x) var(--pointer-y), var(--pointer-glow), transparent 73%),
+        linear-gradient(112deg, transparent 34%, rgba(247, 241, 255, .09) 48%, rgba(178, 204, 255, .035) 51%, transparent 64%),
         linear-gradient(118deg, rgba(237, 225, 255, .075), transparent 24%, transparent 73%, rgba(177, 207, 255, .07));
       opacity: .7;
       transition: opacity .25s ease;
@@ -139,10 +141,12 @@
     .glass-card::after {
       inset: 1px;
       border: 1px solid rgba(255, 255, 255, .045);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .055), transparent 16%, transparent 82%, rgba(255, 255, 255, .025));
       box-shadow:
-        inset 1px 0 0 rgba(255, 180, 225, .13),
-        inset -1px 0 0 rgba(135, 194, 255, .16),
-        inset 0 1px 0 rgba(255, 255, 255, .11);
+        inset 1px 0 0 rgba(255, 180, 225, .16),
+        inset -1px 0 0 rgba(135, 194, 255, .19),
+        inset 0 1px 0 rgba(255, 255, 255, .14),
+        inset 0 -1px 0 rgba(159, 184, 255, .08);
       opacity: .85;
     }
 
@@ -280,9 +284,17 @@
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
-    <filter id="liquid-refraction" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".018 .026" numOctaves="2" seed="8" result="glass-noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="glass-noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    <filter id="liquid-refraction" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".008 .045" numOctaves="1" seed="8" result="glass-noise"/>
+      <feGaussianBlur in="glass-noise" stdDeviation="2.5 .8" result="curved-surface"/>
+      <feDisplacementMap in="SourceGraphic" in2="curved-surface" scale="8" xChannelSelector="R" yChannelSelector="G" result="refracted-background"/>
+      <feSpecularLighting in="curved-surface" surfaceScale="2.4" specularConstant=".34" specularExponent="22" lighting-color="#e7edff" result="glass-specular">
+        <feDistantLight azimuth="225" elevation="58"/>
+      </feSpecularLighting>
+      <feComponentTransfer in="glass-specular" result="soft-specular">
+        <feFuncA type="linear" slope=".2"/>
+      </feComponentTransfer>
+      <feBlend in="refracted-background" in2="soft-specular" mode="screen"/>
     </filter>
   </svg>
 
@@ -333,14 +345,18 @@
           if (frame) cancelAnimationFrame(frame);
           frame = requestAnimationFrame(() => {
             const bounds = card.getBoundingClientRect();
-            card.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
-            card.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
+            const x = event.clientX - bounds.left;
+            const y = event.clientY - bounds.top;
+            card.style.setProperty("--pointer-x", `${x}px`);
+            card.style.setProperty("--pointer-y", `${y}px`);
+            card.style.setProperty("--pointer-glow", "rgba(229, 222, 255, .23)");
           });
         }, { passive: true });
         card.addEventListener("pointerleave", () => {
           if (frame) cancelAnimationFrame(frame);
           card.style.removeProperty("--pointer-x");
           card.style.removeProperty("--pointer-y");
+          card.style.removeProperty("--pointer-glow");
         }, { passive: true });
       });
     }
