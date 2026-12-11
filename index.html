@@ -30,14 +30,34 @@
       display: grid;
       place-items: center;
       padding: 32px 18px;
+      position: relative;
+      isolation: isolate;
       background-color: #090a0d;
-      background-attachment: scroll;
-      background-image:
-        linear-gradient(rgba(5, 6, 14, .1), rgba(5, 6, 14, .14)),
-        url("assets/background-mobile.png");
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
+    }
+
+    .page-backdrop,
+    .page-shade {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .page-backdrop {
+      display: block;
+      overflow: hidden;
+    }
+
+    .page-backdrop img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .page-shade {
+      background-image: linear-gradient(rgba(5, 6, 14, .1), rgba(5, 6, 14, .14));
     }
 
     main {
@@ -174,6 +194,10 @@
       transition-duration: .08s;
     }
 
+    .liquid-gl-active .glass-card {
+      pointer-events: auto !important;
+    }
+
     .icon {
       display: grid;
       flex: 0 0 42px;
@@ -243,18 +267,20 @@
     }
 
     @media (min-width: 700px) {
-      body {
-        background-image:
-          linear-gradient(rgba(4, 5, 13, .28), rgba(4, 5, 13, .34)),
-          url("assets/background-desktop.jpg");
-        background-position: center;
-        background-size: cover;
+      .page-backdrop,
+      .page-shade {
+        position: fixed;
+      }
+
+      .page-shade {
+        background-image: linear-gradient(rgba(4, 5, 13, .28), rgba(4, 5, 13, .34));
       }
     }
 
     @supports (background-attachment: fixed) {
       @media (min-width: 700px) {
-        body { background-attachment: fixed; }
+        .page-backdrop,
+        .page-shade { position: fixed; }
       }
     }
 
@@ -283,6 +309,11 @@
   </style>
 </head>
 <body>
+  <picture class="page-backdrop" aria-hidden="true">
+    <source media="(min-width: 700px)" srcset="assets/background-desktop.jpg">
+    <img src="assets/background-mobile.png" alt="" fetchpriority="high">
+  </picture>
+  <div class="page-shade" aria-hidden="true"></div>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <filter id="liquid-refraction" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
       <feImage href="assets/glass-displacement.png" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="curved-lens"/>
@@ -361,6 +392,36 @@
         }, { passive: true });
       });
     }
+  </script>
+  <script type="module">
+    import liquidGL from "./assets/vendor/liquidGL.js";
+
+    const initializeGlass = () => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.body.classList.add("liquid-gl-active");
+      liquidGL({
+        engine: "auto",
+        snapshot: "body",
+        target: ".glass-card",
+        resolution: 1,
+        refraction: 0.018,
+        aberration: 0.025,
+        bevelDepth: 0.17,
+        bevelWidth: 0.16,
+        frost: 0,
+        tint: "rgba(9, 11, 24, 0.18)",
+        shadow: false,
+        specular: false,
+        interaction: "fluid",
+        interactionStrength: 0.18,
+        interactionRadius: 0.28,
+        interactionViscosity: 0.82,
+        reveal: "none"
+      });
+    };
+
+    if (document.readyState === "complete") initializeGlass();
+    else window.addEventListener("load", initializeGlass, { once: true });
   </script>
 </body>
 </html>
