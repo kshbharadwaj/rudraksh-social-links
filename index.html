@@ -15,10 +15,11 @@
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
-      --muted: #aaa9b5;
-      --surface: #191b22;
-      --surface-hover: #22252e;
-      --border: rgba(255, 255, 255, .1);
+      --muted: #a7a5b1;
+      --panel: #17191f;
+      --tile: #20222a;
+      --line: rgba(255,255,255,.09);
+      --accent: #ff9a76;
     }
     * { box-sizing: border-box; }
     body {
@@ -29,76 +30,203 @@
       place-items: center;
       overflow-x: hidden;
       padding: 48px 20px;
-      background: linear-gradient(160deg, #171821 0%, #101114 52%, #11181b 100%);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(226, 104, 87, .12), transparent 28%),
+        radial-gradient(ellipse at 88% 90%, rgba(100, 91, 214, .13), transparent 32%),
+        #101114;
     }
     main {
-      width: min(100%, 520px);
-      padding: 32px;
+      width: min(100%, 900px);
+      padding: 18px;
       border: 1px solid #2b2d36;
-      border-radius: 30px;
-      background: #17191f;
-      box-shadow: 0 18px 50px rgba(0,0,0,.32);
+      border-radius: 32px;
+      background: var(--panel);
+      box-shadow: 0 24px 70px rgba(0,0,0,.38);
     }
-    .intro { text-align: center; margin-bottom: 28px; }
-    .avatar {
-      width: 88px;
-      height: 88px;
-      display: block;
-      margin: 0 auto 20px;
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      min-height: 250px;
+      padding: 34px 40px;
       overflow: hidden;
-      border: 2px solid rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 24px;
+      background: linear-gradient(115deg, #332638 0%, #27232d 48%, #24252d 100%);
+    }
+    .hero::after {
+      position: absolute;
+      right: -74px;
+      bottom: -180px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(255,255,255,.025), 0 0 0 68px rgba(255,255,255,.02);
+      content: "";
+      pointer-events: none;
+    }
+    .avatar-wrap {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 156px;
+      width: 156px;
+      height: 156px;
+      padding: 6px;
+      border: 1px solid rgba(255,255,255,.38);
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      box-shadow: 0 14px 32px rgba(0,0,0,.27);
+    }
+    .avatar {
+      display: block;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
       object-position: center 55%;
-      box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 0 5px rgba(255,255,255,.05);
     }
-    h1 { margin: 0; font-size: clamp(30px, 8vw, 40px); letter-spacing: -1.8px; }
-    .intro p { margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
-    .links { display: grid; gap: 12px; }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow, .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #d3b3b0;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,154,118,.13);
+      content: "";
+    }
+    h1 {
+      margin: 12px 0 0;
+      font-size: clamp(48px, 8vw, 72px);
+      font-weight: 760;
+      letter-spacing: -5px;
+      line-height: .98;
+    }
+    .intro-text {
+      max-width: 370px;
+      margin: 14px 0 0;
+      color: #c4c0ca;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .section { padding: 30px 24px 16px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 2px 16px;
+    }
+    .section-kicker { color: #85838f; }
+    .section-title {
+      margin: 7px 0 0;
+      font-size: 21px;
+      font-weight: 680;
+      letter-spacing: -.5px;
+    }
+    .link-count {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #b6b3be;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .5px;
+    }
+    .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .link-card {
       display: flex;
       align-items: center;
-      gap: 15px;
-      min-height: 78px;
-      padding: 14px 17px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--surface);
+      gap: 14px;
+      min-width: 0;
+      min-height: 84px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--tile);
       color: inherit;
       text-decoration: none;
       transition: transform .18s ease, border-color .18s ease, background .18s ease;
     }
-    a.link-card:hover, a.link-card:focus-visible {
+    .link-card:hover, .link-card:focus-visible {
       transform: translateY(-2px);
-      border-color: #55596b;
-      background: var(--surface-hover);
+      border-color: var(--brand);
+      background: #272a33;
     }
-    a.link-card:focus-visible { outline: 2px solid #a391ff; outline-offset: 3px; }
+    .link-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
     .icon {
-      flex: 0 0 44px;
-      width: 44px;
-      height: 44px;
       display: grid;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
       place-items: center;
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 14px;
-      background: #252831;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 15px;
+      background: var(--icon-bg);
+      color: var(--brand);
     }
     .icon svg { display: block; width: 23px; height: 23px; }
-    .instagram .icon { color: #ffacd1; }
-    .github .icon { color: #f0f0f0; }
-    .telegram .icon { color: #82caff; }
-    .roblox .icon { color: #ff9292; }
-    .reddit .icon { color: #ff825b; }
+    .instagram { --brand: #ff9fc8; --icon-bg: #382536; }
+    .github { --brand: #f2f2f4; --icon-bg: #30313a; }
+    .telegram { --brand: #75c9f8; --icon-bg: #203643; }
+    .roblox { --brand: #ff8787; --icon-bg: #3b252b; }
+    .reddit { --brand: #ff895f; --icon-bg: #3b2927; }
     .details { min-width: 0; flex: 1; }
-    .platform { display: block; font-size: 15px; font-weight: 650; }
-    .handle { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-    .arrow { color: #c1bdce; font-size: 20px; transition: transform .18s ease; }
-    a.link-card:hover .arrow { transform: translate(2px, -2px); }
-    footer { margin-top: 24px; color: #93919e; text-align: center; font-size: 12px; }
+    .platform { display: block; font-size: 14px; font-weight: 700; }
+    .handle { display: block; margin-top: 5px; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .arrow {
+      display: grid;
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 10px;
+      color: #c1bdce;
+      font-size: 17px;
+      transition: color .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .link-card:hover .arrow { transform: translate(2px, -2px); border-color: var(--brand); color: var(--brand); }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      margin: 22px 4px 2px;
+      padding: 15px 20px 2px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      color: #85838f;
+      font-size: 12px;
+    }
+    footer span:last-child { color: #aaa6b5; }
+    @media (max-width: 640px) {
+      body { padding: 22px 13px; }
+      main { padding: 10px; border-radius: 25px; }
+      .hero { gap: 24px; min-height: 220px; padding: 27px 25px; }
+      .avatar-wrap { flex-basis: 126px; width: 126px; height: 126px; }
+      h1 { font-size: clamp(42px, 9vw, 58px); letter-spacing: -3.5px; }
+      .section { padding: 27px 13px 12px; }
+    }
     @media (max-width: 480px) {
-      body { padding: 24px 14px; }
-      main { padding: 24px 18px; border-radius: 26px; }
+      body { padding: 14px 10px; }
+      .hero { flex-direction: column; align-items: flex-start; gap: 20px; padding: 25px 22px; }
+      .avatar-wrap { flex-basis: 112px; width: 112px; height: 112px; }
+      h1 { margin-top: 10px; font-size: 51px; }
+      .intro-text { margin-top: 10px; font-size: 14px; }
+      .links { grid-template-columns: 1fr; gap: 9px; }
+      .link-card { min-height: 72px; }
+      .section { padding: 25px 10px 10px; }
+      .section-title { font-size: 19px; }
+      footer { margin-top: 18px; padding-right: 10px; padding-left: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -107,41 +235,54 @@
 </head>
 <body>
   <main>
-    <header class="intro">
-      <img class="avatar" src="assets/profile.jpg" alt="">
-      <h1>Hey, I'm Rudraksh.</h1>
-      <p>A little corner of the internet where you can find me.</p>
+    <header class="hero">
+      <div class="avatar-wrap"><img class="avatar" src="assets/profile.jpg" alt=""></div>
+      <div class="hero-copy">
+        <div class="eyebrow">A little corner of the internet</div>
+        <h1>Rudraksh<span style="color:var(--accent)">.</span></h1>
+        <p class="intro-text">The best way to find me is right here. Pick a platform and come say hello.</p>
+      </div>
     </header>
 
-    <nav class="links" aria-label="Social profiles">
-      <a class="link-card instagram" href="https://www.instagram.com/kshbharadwaj/" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8"/><circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/></svg></span>
-        <span class="details"><span class="platform">Instagram</span><span class="handle">@kshbharadwaj</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="link-card github" href="https://github.com/kshbharadwaj" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.03 1.19-2.75 0 0-.48-1.75.12-3.49 0 0 .98-.31 3.2 1.17a11.1 11.1 0 0 1 5.83 0c2.22-1.48 3.19-1.17 3.19-1.17.64 1.83.24 3.16.12 3.49.75.83 1.2 1.9 1.2 3.15 0 4.43-2.7 5.4-5.28 5.68.42.36.77 1.06.77 2.14v3.18c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>
-        <span class="details"><span class="platform">GitHub</span><span class="handle">@kshbharadwaj</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="link-card telegram" href="https://t.me/kshbharadwaj" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22.4 2.6 1.9 10.5c-1.4.56-1.39 1.35-.25 1.7l5.26 1.64 2.02 6.18c.25.68.13.95.84.95.55 0 .79-.25 1.1-.55l2.54-2.47 5.28 3.9c.97.54 1.67.26 1.92-.9L24 4.45c.36-1.44-.53-2.1-1.6-1.85ZM8 13.45l11.18-7.05c.56-.34 1.08-.16.66.22l-9.2 8.3-.36 3.86L8 13.45Z"/></svg></span>
-        <span class="details"><span class="platform">Telegram</span><span class="handle">@kshbharadwaj</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="link-card roblox" href="https://www.roblox.com/users/8155307316/profile" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4.6 0 0 19.4 19.4 24 24 4.6 4.6 0Zm6.2 8.1 5.1 1.2-1.2 5.1-5.1-1.2 1.2-5.1Z"/></svg></span>
-        <span class="details"><span class="platform">Roblox</span><span class="handle">View my profile</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="link-card reddit" href="https://www.reddit.com/u/kshbharadwaj/s/aohwVQ4NrV" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 5.8a7 7 0 0 0-6.4 4.1 2.2 2.2 0 1 0-.8 4.1 7.2 7.2 0 0 0 14.4 0 2.2 2.2 0 1 0-.8-4.1A7 7 0 0 0 12 5.8Z"/><circle cx="9.2" cy="12.4" r=".9" fill="#17191f"/><circle cx="14.8" cy="12.4" r=".9" fill="#17191f"/><path d="M9 15.1c1.7 1.4 4.3 1.4 6 0" fill="none" stroke="#17191f" stroke-linecap="round" stroke-width="1.1"/><path d="m14.1 6.2 1-2.6 2.1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"/><circle cx="17.4" cy="4.2" r="1" fill="currentColor"/></svg></span>
-        <span class="details"><span class="platform">Reddit</span><span class="handle">@kshbharadwaj</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-    </nav>
+    <section class="section" aria-labelledby="links-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Find me on</div>
+          <h2 class="section-title" id="links-title">Around the web</h2>
+        </div>
+        <span class="link-count">05 PLATFORMS</span>
+      </div>
 
-    <footer>Thanks for stopping by ✦</footer>
+      <nav class="links" aria-label="Social profiles">
+        <a class="link-card instagram" href="https://www.instagram.com/kshbharadwaj/" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8"/><circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/></svg></span>
+          <span class="details"><span class="platform">Instagram</span><span class="handle">@kshbharadwaj</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card github" href="https://github.com/kshbharadwaj" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.03 1.19-2.75 0 0-.48-1.75.12-3.49 0 0 .98-.31 3.2 1.17a11.1 11.1 0 0 1 5.83 0c2.22-1.48 3.19-1.17 3.19-1.17.64 1.83.24 3.16.12 3.49.75.83 1.2 1.9 1.2 3.15 0 4.43-2.7 5.4-5.28 5.68.42.36.77 1.06.77 2.14v3.18c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>
+          <span class="details"><span class="platform">GitHub</span><span class="handle">@kshbharadwaj</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card telegram" href="https://t.me/kshbharadwaj" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22.4 2.6 1.9 10.5c-1.4.56-1.39 1.35-.25 1.7l5.26 1.64 2.02 6.18c.25.68.13.95.84.95.55 0 .79-.25 1.1-.55l2.54-2.47 5.28 3.9c.97.54 1.67.26 1.92-.9L24 4.45c.36-1.44-.53-2.1-1.6-1.85ZM8 13.45l11.18-7.05c.56-.34 1.08-.16.66.22l-9.2 8.3-.36 3.86L8 13.45Z"/></svg></span>
+          <span class="details"><span class="platform">Telegram</span><span class="handle">@kshbharadwaj</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card roblox" href="https://www.roblox.com/users/8155307316/profile" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4.6 0 0 19.4 19.4 24 24 4.6 4.6 0Zm6.2 8.1 5.1 1.2-1.2 5.1-5.1-1.2 1.2-5.1Z"/></svg></span>
+          <span class="details"><span class="platform">Roblox</span><span class="handle">View my profile</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card reddit" href="https://www.reddit.com/u/kshbharadwaj/s/aohwVQ4NrV" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 5.8a7 7 0 0 0-6.4 4.1 2.2 2.2 0 1 0-.8 4.1 7.2 7.2 0 0 0 14.4 0 2.2 2.2 0 1 0-.8-4.1A7 7 0 0 0 12 5.8Z"/><circle cx="9.2" cy="12.4" r=".9" fill="#20222a"/><circle cx="14.8" cy="12.4" r=".9" fill="#20222a"/><path d="M9 15.1c1.7 1.4 4.3 1.4 6 0" fill="none" stroke="#20222a" stroke-linecap="round" stroke-width="1.1"/><path d="m14.1 6.2 1-2.6 2.1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"/><circle cx="17.4" cy="4.2" r="1" fill="currentColor"/></svg></span>
+          <span class="details"><span class="platform">Reddit</span><span class="handle">@kshbharadwaj</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </section>
+
+    <footer><span>Made with care by Rudraksh</span><span>Thanks for stopping by ✦</span></footer>
   </main>
 </body>
 </html>
