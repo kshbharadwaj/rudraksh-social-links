@@ -58,18 +58,16 @@
     }
     .intro { text-align: center; margin-bottom: 28px; }
     .avatar {
-      width: 76px;
-      height: 76px;
-      display: grid;
-      place-items: center;
+      width: 88px;
+      height: 88px;
+      display: block;
       margin: 0 auto 20px;
-      border: 1px solid rgba(255,255,255,.24);
-      border-radius: 25px;
-      background: linear-gradient(145deg, rgba(173,157,255,.95), rgba(93,72,205,.85) 65%, rgba(55,47,91,.9));
-      box-shadow: 0 12px 38px rgba(89,69,210,.32), inset 0 1px 0 rgba(255,255,255,.38);
-      font-size: 30px;
-      font-weight: 750;
-      letter-spacing: -2px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,.72);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 55%;
+      box-shadow: 0 12px 38px rgba(89,69,210,.32), 0 0 0 5px rgba(255,255,255,.07);
     }
     h1 { margin: 0; font-size: clamp(30px, 8vw, 40px); letter-spacing: -1.8px; }
     .intro p { margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
@@ -132,7 +130,7 @@
 <body>
   <main>
     <header class="intro">
-      <div class="avatar" aria-hidden="true">R</div>
+      <img class="avatar" src="assets/profile.jpg" alt="">
       <h1>Hey, I'm Rudraksh.</h1>
       <p>A little corner of the internet where you can find me.</p>
     </header>
