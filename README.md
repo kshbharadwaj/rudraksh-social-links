@@ -1,17 +1,17 @@
 # Rudraksh Social Links
 
-A small, responsive personal links page for Rudraksh.
+A small, responsive personal links page for Rudraksh, styled with a liquid-glass look.
 
 ## Profiles
 
 - Instagram: [@kshbharadwaj](https://www.instagram.com/kshbharadwaj/)
 - GitHub: [@kshbharadwaj](https://github.com/kshbharadwaj)
+- Roblox: [View profile](https://www.roblox.com/users/8155307316/profile)
 - Reddit: [@kshbharadwaj](https://www.reddit.com/u/kshbharadwaj/s/aohwVQ4NrV)
-- Roblox: add the profile link in `index.html` when ready.
 
 ## Update your links
 
-Edit `index.html` and replace the profile URL and handle in the relevant card. The Roblox card is currently marked as coming soon; replace that `<div>` element with a link once you have the profile URL.
+Edit `index.html` and replace the profile URL and handle in the relevant card.
 
 ## Publish with GitHub Pages
 
