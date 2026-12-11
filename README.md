@@ -1,6 +1,6 @@
 # Rudraksh Social Links
 
-A responsive personal links page for Rudraksh, with a bold dark layout, profile photo, and platform logos.
+A compact personal links page for Rudraksh, with a dark optical-glass design, profile photo, and platform logos. Social cards use layered CSS reflections with optional SVG displacement refraction and a static fallback.
 
 ## Profiles
 
