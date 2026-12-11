@@ -6,11 +6,12 @@ A small, responsive personal links page for Rudraksh.
 
 - Instagram: [@kshbharadwaj](https://www.instagram.com/kshbharadwaj/)
 - GitHub: [@kshbharadwaj](https://github.com/kshbharadwaj)
-- Roblox and Reddit: add the profile links in `index.html` when ready.
+- Reddit: [@kshbharadwaj](https://www.reddit.com/u/kshbharadwaj/s/aohwVQ4NrV)
+- Roblox: add the profile link in `index.html` when ready.
 
 ## Update your links
 
-Edit `index.html` and replace the profile URL and handle in the relevant card. The Roblox and Reddit cards are currently marked as coming soon; replace those `<div>` elements with links once you have the profile URLs.
+Edit `index.html` and replace the profile URL and handle in the relevant card. The Roblox card is currently marked as coming soon; replace that `<div>` element with a link once you have the profile URL.
 
 ## Publish with GitHub Pages
 
