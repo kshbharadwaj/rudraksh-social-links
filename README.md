@@ -1,6 +1,6 @@
 # Rudraksh Social Links
 
-A small, responsive personal links page for Rudraksh, styled with a liquid-glass look.
+A responsive personal links page for Rudraksh, with a bold dark layout, profile photo, and platform logos.
 
 ## Profiles
 
