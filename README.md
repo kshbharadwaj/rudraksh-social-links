@@ -1,6 +1,6 @@
 # Rudraksh Social Links
 
-A compact personal links page for Rudraksh, with a dark optical-glass design, profile photo, and platform logos. Social cards use layered CSS reflections with optional SVG displacement refraction and a static fallback.
+A compact personal links page for Rudraksh, with a dark optical-glass design, profile photo, and platform logos. The desktop and mobile layouts use separate supplied backgrounds from `assets/`. Social cards use layered CSS reflections with optional SVG displacement refraction and a static fallback.
 
 ## Profiles
 
